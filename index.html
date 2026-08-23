@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Speaking Trainer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Unsupported browser notice -->
+  <div id="screen-unsupported" class="screen hidden">
+    <div class="card">
+      <h1>This browser can't run Speaking Trainer</h1>
+      <p>Speech recognition needs Google Chrome or Microsoft Edge on a desktop or Android device. Please open this page in one of those browsers.</p>
+    </div>
+  </div>
+
+  <!-- Welcome / profile check screen -->
+  <div id="screen-welcome" class="screen">
+    <div class="card">
+      <h1>🗣️ Speaking Trainer</h1>
+      <p id="welcome-intro">Practise spoken English with a trainer that remembers how you're doing and builds each session around it.</p>
+
+      <div id="last-session-summary" class="hidden">
+        <h2>Last session</h2>
+        <p id="last-session-meta"></p>
+        <div class="feedback-preview">
+          <div class="feedback-chip grammar">
+            <strong>Grammar</strong>
+            <span id="last-grammar-summary"></span>
+          </div>
+          <div class="feedback-chip vocabulary">
+            <strong>Vocabulary</strong>
+            <span id="last-vocabulary-summary"></span>
+          </div>
+          <div class="feedback-chip pronunciation">
+            <strong>Pronunciation</strong>
+            <span id="last-pronunciation-summary"></span>
+          </div>
+        </div>
+      </div>
+
+      <h2>Choose a focus for today's session</h2>
+      <div class="category-grid">
+        <button class="category-btn" data-category="ielts">
+          <span class="cat-icon">🎓</span>
+          <span class="cat-title">IELTS Academic</span>
+          <span class="cat-desc">Part 2/3 style questions on academic &amp; abstract topics</span>
+        </button>
+        <button class="category-btn" data-category="everyday">
+          <span class="cat-icon">☕</span>
+          <span class="cat-title">Everyday Life</span>
+          <span class="cat-desc">Casual, conversational topics from daily life</span>
+        </button>
+        <button class="category-btn" data-category="workplace">
+          <span class="cat-icon">💼</span>
+          <span class="cat-title">Workplace</span>
+          <span class="cat-desc">Professional situations &amp; office conversation</span>
+        </button>
+      </div>
+
+      <button id="btn-start" class="primary-btn" disabled>Select a focus to begin</button>
+      <p id="setup-warning" class="warning hidden"></p>
+    </div>
+  </div>
+
+  <!-- Live session screen (used for both warmup and main phases) -->
+  <div id="screen-session" class="screen hidden">
+    <div class="session-top">
+      <span id="phase-label" class="phase-label">Warm-up</span>
+      <span id="timer" class="timer">05:00</span>
+    </div>
+
+    <div id="transcript" class="transcript" aria-live="polite"></div>
+
+    <div class="mic-area">
+      <div id="mic-status" class="mic-status">Loading trainer…</div>
+      <button id="btn-mic" class="mic-btn" disabled>
+        <span id="mic-icon">🎤</span>
+      </button>
+      <div id="live-caption" class="live-caption"></div>
+    </div>
+  </div>
+
+  <!-- Feedback loading -->
+  <div id="screen-loading" class="screen hidden">
+    <div class="card center">
+      <div class="spinner"></div>
+      <p>Your trainer is reviewing the session…</p>
+    </div>
+  </div>
+
+  <!-- Feedback results screen -->
+  <div id="screen-feedback" class="screen hidden">
+    <div class="card">
+      <h1>Session feedback</h1>
+      <p id="feedback-meta"></p>
+
+      <section class="feedback-section grammar">
+        <h2>Grammar</h2>
+        <p id="fb-grammar-summary"></p>
+        <ul id="fb-grammar-issues"></ul>
+      </section>
+
+      <section class="feedback-section vocabulary">
+        <h2>Vocabulary</h2>
+        <p id="fb-vocabulary-summary"></p>
+        <ul id="fb-vocabulary-issues"></ul>
+      </section>
+
+      <section class="feedback-section pronunciation">
+        <h2>Pronunciation</h2>
+        <p id="fb-pronunciation-note">Approximated from your spoken transcript (hesitations, repeats, recognition confidence) — not true acoustic scoring.</p>
+        <p id="fb-pronunciation-summary"></p>
+        <ul id="fb-pronunciation-issues"></ul>
+      </section>
+
+      <button id="btn-done" class="primary-btn">Back to start</button>
+    </div>
+  </div>
+
+  <!-- Generic error banner -->
+  <div id="error-banner" class="error-banner hidden"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
